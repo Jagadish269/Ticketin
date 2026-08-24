@@ -22,9 +22,9 @@ const hasRazorpayCredentials = Boolean(
 
 const razorpay = hasRazorpayCredentials
   ? new Razorpay({
-      key_id: process.env.RAZORPAY_KEY_ID,
-      key_secret: process.env.RAZORPAY_KEY_SECRET,
-    })
+    key_id: process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET,
+  })
   : null;
 
 // Middleware to ensure Razorpay is configured
@@ -37,16 +37,8 @@ const ensureRazorpay = (req, res, next) => {
   next();
 };
 
-/**
- * Health check endpoint
- */
 app.get('/', (req, res) => {
-  res.json({
-    status: 'online',
-    message: 'Smart Bus backend is running',
-    razorpayConfigured: hasRazorpayCredentials,
-    timestamp: new Date().toISOString(),
-  });
+  res.send('Smart Bus backend is running ✅');
 });
 
 /**
